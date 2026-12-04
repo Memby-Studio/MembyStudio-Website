@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     locale: "es_AR",
     images: [
-      { url: "/og.png", width: 1200, height: 630, alt: "MEMBY STUDIO - Muy pronto" },
+      { url: "/og.png", width: 885, height: 798, alt: "MEMBY STUDIO - Muy pronto" },
     ],
   },
   twitter: {
