@@ -1,26 +1,307 @@
+/* MEMBY STUDIO - Mobile First / 100% responsive */
 @import "tailwindcss";
 
+/* Tipografia sans serif geometrica: Montserrat + Inter (kit de marca) */
+@font-face { font-family: "Montserrat"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/Montserrat-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/Montserrat-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/Montserrat-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/Montserrat-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: swap; src: url("/fonts/Montserrat-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 900; font-style: normal; font-display: swap; src: url("/fonts/Montserrat-Black.ttf") format("truetype"); }
+@font-face { font-family: "Anton"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/Anton-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/Inter-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/Inter-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/Inter-SemiBold.ttf") format("truetype"); }
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colors */
+  --oxford-blue: #0a1931;
+  --robin-egg-blue: #00c4cc;
+  --electric-lime: #b2ff13;
+  --copper: #a97142;
+  --paynes-gray: #4a5568;
+  --white: #ffffff;
+  --off-white: #f5f6f8;
+
+  /* Fonts */
+  --font-montserrat: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-anton: "Anton", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Safe area */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--oxford-blue);
+  color: var(--off-white);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+img, svg { max-width: 100%; }
+
+/* ============================
+   MOBILE FIRST: base = small screens
+   ============================ */
+.coming-soon {
+  height: 100vh;                 /* fallback */
+  height: 100dvh;                /* full screen, dynamic mobile viewport */
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100vw;                  /* ocupa todo el ancho */
+  max-width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;            /* no cortar horizontalmente */
+  overflow-y: auto;              /* si no entra, scrollea en vez de cortar */
+  overscroll-behavior: contain;
+  background: var(--oxford-blue);
+  /* base padding + safe-area */
+  padding:
+    calc(24px + var(--safe-top))
+    calc(20px + var(--safe-right))
+    calc(24px + var(--safe-bottom))
+    calc(20px + var(--safe-left));
+}
+
+.coming-soon .content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(12px, 3.2vw, 22px);
+  width: 100%;
+  max-width: 24rem;   /* mobile */
+  max-height: 100%;
+  margin-inline: auto;
+  padding-inline: 4px;
+  flex-shrink: 1;
+}
+
+.coming-soon .logo-wrap { display: inline-block; }
+
+.coming-soon .logo {
+  height: auto;
+  width: clamp(56px, 16vw, 96px);
+  max-width: 100%;
+  margin-bottom: 2px;
+}
+
+.coming-soon .brand {
+  font-family: var(--font-montserrat);
+  font-weight: 600;
+  font-size: clamp(13px, 4vw, 18px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--robin-egg-blue);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.coming-soon .headline {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: clamp(40px, 13vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin: 0;
+  /* evitar desbordes en palabras largas */
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+.coming-soon .sub {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: clamp(15px, 4vw, 18px);
+  line-height: 1.5;
+  color: var(--off-white);
+  max-width: 36ch;
+  margin: 0;
+  opacity: 0.88;
+  text-wrap: pretty;
+}
+
+/* Social icons */
+.coming-soon .social-label {
+  font-family: var(--font-montserrat);
+  font-weight: 600;
+  font-size: clamp(14px, 4vw, 17px);
+  color: var(--off-white);
+  margin: clamp(18px, 5vw, 34px) 0 clamp(12px, 3vw, 18px);
+  max-width: 34ch;
+  opacity: 0.92;
+  text-wrap: balance;
+}
+
+.coming-soon .social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 18px);
+  margin-top: clamp(10px, 2.5vw, 16px);
+  width: 100%;
+  max-width: 100%;
+}
+
+.coming-soon .social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--off-white);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 196, 204, 0.25);
+  font-size: 18px;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.coming-soon .social-link:hover,
+.coming-soon .social-link:focus-visible {
+  color: var(--electric-lime);
+  background: rgba(178, 255, 19, 0.10);
+  border-color: var(--electric-lime);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* Accent dot */
+.coming-soon .accent-dot {
+  position: absolute;
+  bottom: calc(14% + var(--safe-bottom));
+  right: calc(8% + var(--safe-right));
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--robin-egg-blue);
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(0, 196, 204, 0.6);
+}
+
+/* "Muy pronto" glow */
+@keyframes headline-glow {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 22px rgba(178, 255, 19, 0.55), 0 0 44px rgba(0, 196, 204, 0.35); }
+}
+.coming-soon .headline { animation: headline-glow 3.5s ease-in-out infinite; }
+
+/* Animated mesh-gradient background */
+@keyframes mesh-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+.coming-soon .mesh-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--oxford-blue);
+  background-image:
+    radial-gradient(at 18% 28%, rgba(178, 255, 19, 0.28) 0px, transparent 55%),
+    radial-gradient(at 82% 22%, rgba(0, 196, 204, 0.30) 0px, transparent 55%),
+    radial-gradient(at 50% 82%, rgba(169, 113, 66, 0.22) 0px, transparent 55%),
+    radial-gradient(at 70% 60%, rgba(0, 196, 204, 0.18) 0px, transparent 55%);
+  background-size: 200% 200%;
+  animation: mesh-shift 16s ease-in-out infinite;
+}
+
+/* Particles */
+.coming-soon .particles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.coming-soon .particle { position: absolute; border-radius: 50%; background: var(--white); opacity: 0; pointer-events: none; animation: particle-float linear infinite; will-change: transform, opacity; }
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  12% { opacity: var(--p-opacity, 0.25); }
+  88% { opacity: var(--p-opacity, 0.25); }
+  100% { transform: translateY(-60px) translateX(8px); opacity: 0; }
+}
+
+/* ============================
+   TABLET (>= 481px)
+   ============================ */
+@media (min-width: 481px) {
+  .coming-soon {
+    padding:
+      calc(32px + var(--safe-top))
+      calc(32px + var(--safe-right))
+      calc(32px + var(--safe-bottom))
+      calc(32px + var(--safe-left));
+  }
+  .coming-soon .content { max-width: 32rem; gap: clamp(14px, 2.4vw, 22px); }
+  .coming-soon .logo { width: clamp(72px, 12vw, 104px); }
+  .coming-soon .brand { letter-spacing: 0.18em; }
+  .coming-soon .social-link { width: 42px; height: 42px; font-size: 19px; }
+  .coming-soon .accent-dot { width: 14px; height: 14px; }
+}
+
+/* ============================
+   DESKTOP (>= 769px)
+   ============================ */
+@media (min-width: 769px) {
+  .coming-soon {
+    padding:
+      calc(48px + var(--safe-top))
+      calc(48px + var(--safe-right))
+      calc(48px + var(--safe-bottom))
+      calc(48px + var(--safe-left));
+  }
+  .coming-soon .content { max-width: 44rem; gap: 22px; }
+  .coming-soon .logo { width: 116px; }
+  .coming-soon .headline { font-size: clamp(56px, 11vw, 128px); }
+  .coming-soon .sub { font-size: clamp(16px, 2vw, 20px); max-width: 34ch; }
+  .coming-soon .social-link { width: 44px; height: 44px; font-size: 20px; }
+}
+
+/* ============================
+   LARGE DESKTOP (>= 1024px)
+   ============================ */
+@media (min-width: 1024px) {
+  .coming-soon .content { max-width: 46rem; }
+}
+
+/* Short viewports (mobile landscape / small height) */
+@media (max-height: 480px) {
+  .coming-soon .logo { width: clamp(44px, 12vw, 72px); }
+  .coming-soon .content { gap: 8px; }
+  .coming-soon .headline { font-size: clamp(34px, 9vw, 56px); }
+  .coming-soon .social-link { width: 34px; height: 34px; font-size: 17px; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon .mesh-gradient { animation: none; }
+  .coming-soon .headline { animation: none; }
+  .coming-soon .particles { display: none; }
+  .coming-soon .social-link { transition: none; }
+  .coming-soon .social-link:hover { transform: none; }
 }

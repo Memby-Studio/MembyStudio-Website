@@ -1,0 +1,31 @@
+# MEMBY STUDIO
+
+> MEMBY STUDIO se avecina. Un estudio creativo de marketing digital y publicidad que combina creatividad, tecnología y estrategia para ayudar a las marcas a crecer. Estado: **Muy pronto**.
+
+## Qué es
+MEMBY STUDIO es un estudio de marketing digital y publicidad (creatividad + tecnología + estrategia) para emprendedores, pymes y marcas B2B.
+
+## Identidad de marca
+- Personalidad: Tech, futurista, innovadora; minimalista y premium.
+- Tagline / territorio verbal: **Diseño. Estrategia. Crecimiento.**
+- Colores: Oxford Blue #0A1931 (principal), Robin Egg Blue #00C4CC, Electric Lime #B2FF13, Copper #A97142, Payne's Gray #4A5568, White #FFFFFF, Off White #F5F6F8.
+- Tipografías: Montserrat (marca/títulos), Anton (destaques), Inter (cuerpo).
+- Logo original intacto (isotipo "M" + flecha).
+
+## Página actual
+- Tipo: Coming Soon (una sola pantalla).
+- Titular: "Muy pronto".
+- Mensaje: "MEMBY STUDIO se avecina. Un estudio creativo de marketing digital y publicidad que combina creatividad, tecnología y estrategia para ayudar a las marcas a crecer."
+- Concepto rector: "El futuro de tus ideas comienza acá".
+- Redes sociales: Instagram, Facebook, LinkedIn, TikTok, WhatsApp, Google Business, Trustpilot.
+
+## API GraphQL
+- Endpoint: `/api/graphql`
+- Queries: `brand`, `site`, `social`, `colors`, `fonts`
+
+## SEO / AEO / GEO
+- HTML semántico, `lang="es"`, `<title>`, meta description, canonical, `robots`, sitemap.xml, robots.txt.
+- Open Graph + Twitter Card + OG image; `viewport-fit=cover`; favicon + apple-icon + web manifest.
+- **Structured data schema.org JSON-LD**: `Organization`, `WebSite`, `WebPage`.
+- Contenido claro y factual para respuestas y citación por IA; este archivo `llms.txt`.
+- `robots.txt` permite buscadores de IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…).
